@@ -6,9 +6,25 @@ const FORBIDDEN = { message: 'No puedes acceder a los datos de otro usuario.' };
 const allowedResources = new Set(['movements', 'budgets', 'goals', 'backups']);
 const MAX_AMOUNT = 22000000000.22;
 const AMOUNT_FIELDS = ['amount', 'monto', 'montoObjetivo', 'montoAhorrado'];
+const MENSAJE_GENERAL = 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.';
+
+/**
+ * Error con un mensaje pensado para el usuario: se le muestra tal cual.
+ * Cualquier otro error se registra en el servidor y el usuario recibe un mensaje general.
+ */
+function errorParaUsuario(mensaje) {
+    const error = new Error(mensaje);
+    error.paraUsuario = true;
+    return error;
+}
+
+function responderError(res, error) {
+    if (!error.paraUsuario) console.error(error);
+    res.status(400).json({ message: error.paraUsuario ? error.message : MENSAJE_GENERAL });
+}
 
 function assertResource(resource) {
-    if (!allowedResources.has(resource)) throw new Error('Recurso no permitido.');
+    if (!allowedResources.has(resource)) throw errorParaUsuario('Recurso no permitido.');
 }
 
 function assertAmountsWithinLimit(data) {
@@ -16,7 +32,7 @@ function assertAmountsWithinLimit(data) {
         if (data[field] === undefined || data[field] === null || data[field] === '') continue;
         const value = Number(data[field]);
         if (!Number.isNaN(value) && value > MAX_AMOUNT) {
-            throw new Error(`El monto no puede ser mayor a ${MAX_AMOUNT.toFixed(2)}.`);
+            throw errorParaUsuario(`El monto no puede ser mayor a ${MAX_AMOUNT.toFixed(2)}.`);
         }
     }
 }
@@ -32,10 +48,7 @@ exports.list = (req, res) => {
             .all(req.params.resource, req.userId);
         res.json(rows.map(row => ({ ...JSON.parse(row.data), id: row.id })));
     } catch (error) {
-        console.error(error);
-        res.status(400).json({
-            message: 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.'
-        });
+        responderError(res, error);
     }
 };
 
@@ -69,10 +82,7 @@ exports.save = (req, res) => {
         }
         res.status(existing ? 200 : 201).json({ id, ...data });
     } catch (error) {
-        console.error(error);
-        res.status(400).json({
-            message: 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.'
-        });
+        responderError(res, error);
     }
 };
 
@@ -87,9 +97,6 @@ exports.remove = (req, res) => {
         if (!result.changes) return res.status(404).json({ message: 'Registro no encontrado.' });
         res.json({ message: 'Registro eliminado.' });
     } catch (error) {
-        console.error(error);
-        res.status(400).json({
-            message: 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.'
-        });
+        responderError(res, error);
     }
 };

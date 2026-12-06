@@ -96,7 +96,10 @@ function downloadBackup(id) {
     if (!backup) return;
     const format = backup.format || 'csv';
     if (format === 'pdf') {
-        downloadPdfBackup(backup);
+        downloadPdfBackup(backup).catch(error => {
+            console.error(error);
+            showBackupError('No se pudo generar el PDF de la copia. Inténtalo de nuevo.');
+        });
         return;
     }
     const mime = format === 'json' ? 'application/json;charset=utf-8' : 'text/csv;charset=utf-8';

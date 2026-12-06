@@ -17,7 +17,7 @@
         - Estilos en `../css/copiadeSeguridad.css`.
     -->
     <!-- La página no acepta clics hasta que sus scripts están listos (main.js quita la clase) -->
-    <style>body.cargando { pointer-events: none; }</style>
+    <style>body.cargando { pointer-events: none; } html:has(> body.cargando) { cursor: progress; }</style>
 </head>
 
 <body class="cargando">
@@ -144,8 +144,8 @@
     <script src="../js/budgetStorage.js"></script>
     <script src="../js/goalStorage.js"></script>
     <script src="../js/backupStorage.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <!-- jsPDF se descarga solo al exportar (pdfLoader.js) para no bloquear la página -->
+    <script src="../js/pdfLoader.js"></script>
     <script src="../js/copiadeSeguridad.js"></script>
 </body>
 

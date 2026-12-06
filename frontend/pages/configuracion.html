@@ -17,7 +17,7 @@
         - Estilos en `../css/configuracion.css`.
     -->
     <!-- La página no acepta clics hasta que sus scripts están listos (main.js quita la clase) -->
-    <style>body.cargando { pointer-events: none; }</style>
+    <style>body.cargando { pointer-events: none; } html:has(> body.cargando) { cursor: progress; }</style>
 </head>
 
 <body class="cargando">

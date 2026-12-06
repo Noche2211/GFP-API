@@ -65,6 +65,25 @@ test('una ruta inexistente de la API responde 404 en JSON', async ({ request }) 
     await esperarMensajeClaro(await request.get('/api/otra'), 404);
 });
 
+test('los errores de los datos que el usuario puede corregir conservan su mensaje', async ({
+    request
+}) => {
+    const cuenta = await request.post('/api/users', {
+        data: { name: 'Montos', email: `montos-${unico()}@example.com`, password: '12345678' }
+    });
+    const { id, token } = await cuenta.json();
+    const headers = { Authorization: `Bearer ${token}` };
+
+    const montoAlto = await request.post('/api/data/movements', {
+        headers,
+        data: { id: 'm-alto', userId: id, type: 'expense', amount: 99999999999 }
+    });
+    expect(await esperarMensajeClaro(montoAlto, 400)).toContain('El monto no puede ser mayor a');
+
+    const recurso = await request.get(`/api/data/otra-cosa/${id}`, { headers });
+    expect(await esperarMensajeClaro(recurso, 400)).toBe('Recurso no permitido.');
+});
+
 test('un registro válido sigue funcionando y el servidor responde después de las pruebas', async ({
     request
 }) => {
