@@ -4,19 +4,25 @@ const DATA_API_BASE_URL = `${API_BASE_URL}/api/data`;
 
 async function readApiResponse(response, fallbackMessage) {
     const contentType = response.headers.get('content-type') || '';
-    const result = contentType.includes('application/json')
-        ? await response.json()
-        : null;
+    const result = contentType.includes('application/json') ? await response.json() : null;
 
     if (!response.ok) {
         if (response.status === 401) {
             localStorage.removeItem('currentUser');
-            throw new Error(result?.message || 'Tu sesión no es válida o expiró. Inicia sesión nuevamente para guardar tus datos.');
+            throw new Error(
+                result?.message ||
+                    'Tu sesión no es válida o expiró. Inicia sesión nuevamente para guardar tus datos.'
+            );
         }
         if (response.status === 404) {
-            throw new Error(`${fallbackMessage} Render no tiene disponible esta ruta. Verifica que el último despliegue incluya la API de datos.`);
+            throw new Error(
+                `${fallbackMessage} Render no tiene disponible esta ruta. Verifica que el último despliegue incluya la API de datos.`
+            );
         }
-        throw new Error(result?.message || `${fallbackMessage} El servidor respondió con estado ${response.status}.`);
+        throw new Error(
+            result?.message ||
+                `${fallbackMessage} El servidor respondió con estado ${response.status}.`
+        );
     }
 
     if (!result) {
@@ -44,7 +50,9 @@ async function saveRemoteData(resource, data) {
 async function loadRemoteData(resource) {
     const userId = currentUserId();
     if (!userId) return [];
-    const response = await fetch(`${DATA_API_BASE_URL}/${resource}/${userId}`, { headers: authHeaders() });
+    const response = await fetch(`${DATA_API_BASE_URL}/${resource}/${userId}`, {
+        headers: authHeaders()
+    });
     return readApiResponse(response, 'No se pudieron cargar los datos.');
 }
 

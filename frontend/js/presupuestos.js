@@ -60,7 +60,7 @@ function renderBudgets() {
 
     noBudgetsMessage.style.display = 'none';
 
-    budgets.forEach((budget) => {
+    budgets.forEach(budget => {
         const card = document.createElement('div');
         card.className = 'budget-card';
         card.innerHTML = `

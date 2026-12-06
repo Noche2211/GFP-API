@@ -45,7 +45,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     window.exportData = async function () {
         const format = document.getElementById('exportFormat')?.value || 'csv';
-        const selectedTypes = [...document.querySelectorAll('input[name="reportType"]:checked')].map(input => input.value);
+        const selectedTypes = [
+            ...document.querySelectorAll('input[name="reportType"]:checked')
+        ].map(input => input.value);
         const from = document.getElementById('reportDateFrom')?.value || '';
         const to = document.getElementById('reportDateTo')?.value || '';
         if (!selectedTypes.length) {
@@ -61,11 +63,15 @@ document.addEventListener('DOMContentLoaded', async () => {
         function buildReportExportSections(selectedTypes, from, to) {
             const sections = {};
             if (selectedTypes.includes('movements')) {
-                sections.movements = getMovements().filter(item => (!from || item.date >= from) && (!to || item.date <= to));
+                sections.movements = getMovements().filter(
+                    item => (!from || item.date >= from) && (!to || item.date <= to)
+                );
             }
             if (selectedTypes.includes('budgets')) sections.budgets = getBudgets();
             if (selectedTypes.includes('goals')) {
-                sections.goals = getGoals().filter(item => (!from || item.fecha >= from) && (!to || item.fecha <= to));
+                sections.goals = getGoals().filter(
+                    item => (!from || item.fecha >= from) && (!to || item.fecha <= to)
+                );
             }
             return sections;
         }
@@ -76,7 +82,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     };
 
     // Close modal when clicking outside
-    window.addEventListener('click', (event) => {
+    window.addEventListener('click', event => {
         if (event.target === exportModal) closeExportModal();
     });
 });
@@ -91,7 +97,9 @@ async function downloadReportCsv(sections, fileName) {
         }
         const columns = Object.keys(rows[0]);
         lines.push(columns.join(','));
-        rows.forEach(row => lines.push(columns.map(column => csvReportValue(row[column])).join(',')));
+        rows.forEach(row =>
+            lines.push(columns.map(column => csvReportValue(row[column])).join(','))
+        );
         lines.push('');
     });
     await downloadReportFile(lines.join('\n'), `${fileName}.csv`, 'text/csv;charset=utf-8');
@@ -155,7 +163,9 @@ async function downloadReportPdf(sections, fileName) {
     let y = 108;
     Object.entries(sections).forEach(([name, rows]) => {
         const columns = rows.length ? Object.keys(rows[0]) : ['Información'];
-        const body = rows.length ? rows.map(row => columns.map(column => row[column] ?? '')) : [['Sin registros']];
+        const body = rows.length
+            ? rows.map(row => columns.map(column => row[column] ?? ''))
+            : [['Sin registros']];
         document.setTextColor(...purple);
         document.setFontSize(15);
         document.setFont(undefined, 'bold');
@@ -174,7 +184,9 @@ async function downloadReportPdf(sections, fileName) {
     });
     const blob = document.output('blob');
     if (reportDirectoryHandle) {
-        const fileHandle = await reportDirectoryHandle.getFileHandle(`${fileName}.pdf`, { create: true });
+        const fileHandle = await reportDirectoryHandle.getFileHandle(`${fileName}.pdf`, {
+            create: true
+        });
         const writable = await fileHandle.createWritable();
         await writable.write(blob);
         await writable.close();
@@ -234,7 +246,12 @@ function renderBudget(budget) {
 }
 
 function renderGoal(goal) {
-    const progress = goal.montoObjetivo ? Math.min(100, Math.max(0, (Number(goal.montoAhorrado) / Number(goal.montoObjetivo)) * 100)) : 0;
+    const progress = goal.montoObjetivo
+        ? Math.min(
+              100,
+              Math.max(0, (Number(goal.montoAhorrado) / Number(goal.montoObjetivo)) * 100)
+          )
+        : 0;
     return `<div class="goal-item"><span class="report-symbol">☆</span><div class="info"><div class="title">${escapeReportText(goal.nombre)}</div><div class="frequency">Límite: ${formatReportDate(goal.fecha)}</div><div class="progress-info">Monto ahorrado: $ ${formatMoney(goal.montoAhorrado)} - $ ${formatMoney(goal.montoObjetivo)}</div><div class="progress-bar"><div class="progress-fill" style="width:${progress}%"></div></div></div></div>`;
 }
 
@@ -257,6 +274,10 @@ function escapeReportText(value) {
 function renderReportError(message) {
     ['movementsReportColumn', 'budgetsReportColumn', 'goalsReportColumn'].forEach(id => {
         const column = document.getElementById(id);
-        if (column) column.insertAdjacentHTML('beforeend', `<p class="empty-report">No se pudieron cargar los reportes: ${escapeReportText(message)}</p>`);
+        if (column)
+            column.insertAdjacentHTML(
+                'beforeend',
+                `<p class="empty-report">No se pudieron cargar los reportes: ${escapeReportText(message)}</p>`
+            );
     });
 }

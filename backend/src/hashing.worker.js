@@ -7,7 +7,10 @@ const bcrypt = require('bcryptjs');
 
 parentPort.on('message', ({ id, operacion, texto, valor }) => {
     try {
-        const resultado = operacion === 'cifrar' ? bcrypt.hashSync(texto, valor) : bcrypt.compareSync(texto, valor);
+        const resultado =
+            operacion === 'cifrar'
+                ? bcrypt.hashSync(texto, valor)
+                : bcrypt.compareSync(texto, valor);
         parentPort.postMessage({ id, resultado });
     } catch (error) {
         parentPort.postMessage({ id, error: error.message });

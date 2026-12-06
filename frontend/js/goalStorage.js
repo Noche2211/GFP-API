@@ -35,12 +35,13 @@ async function addGoal(goal) {
 
 async function updateGoal(updatedGoal) {
     if (typeof saveRemoteData === 'function') await saveRemoteData('goals', updatedGoal);
-    const goals = getGoals().map(goal => goal.id === updatedGoal.id ? updatedGoal : goal);
+    const goals = getGoals().map(goal => (goal.id === updatedGoal.id ? updatedGoal : goal));
     saveGoals(goals);
 }
 
 async function deleteGoal(id) {
-    if (typeof deleteRemoteData === 'function' && currentUserId()) await deleteRemoteData('goals', id);
+    if (typeof deleteRemoteData === 'function' && currentUserId())
+        await deleteRemoteData('goals', id);
     saveGoals(getGoals().filter(goal => goal.id !== id));
 }
 
@@ -50,9 +51,19 @@ function getGoalById(id) {
 
 function parseGoalAmount(value) {
     if (!value) return 0;
-    return Number(String(value).replace(/\./g, '').replace(',', '.').replace(/[^0-9.]/g, '')) || 0;
+    return (
+        Number(
+            String(value)
+                .replace(/\./g, '')
+                .replace(',', '.')
+                .replace(/[^0-9.]/g, '')
+        ) || 0
+    );
 }
 
 function formatGoalMoney(value) {
-    return Number(value || 0).toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return Number(value || 0).toLocaleString('es-CO', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
 }

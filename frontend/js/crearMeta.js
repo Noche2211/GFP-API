@@ -76,7 +76,10 @@ function initializeGoalEditMode() {
 }
 
 function formatGoalInput(value) {
-    return Number(value || 0).toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return Number(value || 0).toLocaleString('es-CO', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
 }
 
 async function validarFecha() {
@@ -105,7 +108,8 @@ async function saveGoal() {
     const savedAmount = parseGoalAmount(document.getElementById('monto-ahorrado')?.value);
     const date = document.getElementById('fecha')?.value;
     const description = document.getElementById('descripcion')?.value.trim() || '';
-    const notification = document.querySelector('.toggles-container input[type="checkbox"]')?.checked ?? false;
+    const notification =
+        document.querySelector('.toggles-container input[type="checkbox"]')?.checked ?? false;
 
     if (!name || !targetAmount || !date) {
         alert('Por favor completa el nombre, el monto objetivo y la fecha.');
@@ -127,7 +131,9 @@ async function saveGoal() {
         descripcion: description,
         notifReached: notification,
         updatedAt: new Date().toISOString(),
-        createdAt: goalId ? (getGoalById(goalId)?.createdAt || new Date().toISOString()) : new Date().toISOString()
+        createdAt: goalId
+            ? getGoalById(goalId)?.createdAt || new Date().toISOString()
+            : new Date().toISOString()
     };
 
     try {
@@ -135,9 +141,10 @@ async function saveGoal() {
         else await addGoal(goal);
         return true;
     } catch (error) {
-        const message = error.message === 'Failed to fetch'
-            ? 'No se pudo conectar con Render. Verifica que el servicio esté activo.'
-            : error.message;
+        const message =
+            error.message === 'Failed to fetch'
+                ? 'No se pudo conectar con Render. Verifica que el servicio esté activo.'
+                : error.message;
         alert(`No se pudo guardar la meta. ${message}`);
         return false;
     }

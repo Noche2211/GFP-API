@@ -34,7 +34,11 @@ exports.createUser = async (req, res) => {
         const stmt = db.prepare('INSERT INTO users (name, email, password) VALUES (?, ?, ?)');
         const info = stmt.run(name.trim(), email.trim(), hashedPassword);
 
-        res.status(201).json({ message: 'Usuario creado correctamente', id: info.lastInsertRowid, token: crearToken(info.lastInsertRowid) });
+        res.status(201).json({
+            message: 'Usuario creado correctamente',
+            id: info.lastInsertRowid,
+            token: crearToken(info.lastInsertRowid)
+        });
     } catch (error) {
         res.status(400).json({ message: getUserErrorMessage(error) });
     }
@@ -46,7 +50,9 @@ exports.loginUser = async (req, res) => {
         if (invalido) return res.status(400).json({ message: invalido });
 
         const { email, password } = req.body;
-        const stmt = db.prepare('SELECT id, name, email, password, birth_date, gender FROM users WHERE email = ?');
+        const stmt = db.prepare(
+            'SELECT id, name, email, password, birth_date, gender FROM users WHERE email = ?'
+        );
         const user = stmt.get(email.trim());
 
         if (!user) {
@@ -58,7 +64,14 @@ exports.loginUser = async (req, res) => {
             return res.status(400).json({ message: 'Usuario o contraseña inválidos' });
         }
 
-        res.json({ id: user.id, name: user.name, email: user.email, birthDate: user.birth_date, gender: user.gender, token: crearToken(user.id) });
+        res.json({
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            birthDate: user.birth_date,
+            gender: user.gender,
+            token: crearToken(user.id)
+        });
     } catch (error) {
         res.status(500).json({ message: getUserErrorMessage(error) });
     }
@@ -113,7 +126,9 @@ exports.updateUser = async (req, res) => {
         }
 
         if (updates.length === 0) {
-            return res.status(400).json({ message: 'No se enviaron campos válidos para actualizar.' });
+            return res
+                .status(400)
+                .json({ message: 'No se enviaron campos válidos para actualizar.' });
         }
 
         params.push(id);
@@ -132,7 +147,7 @@ exports.deleteUser = (req, res) => {
         if (esOtroUsuario(req, id)) return res.status(403).json(FORBIDDEN);
         const stmt = db.prepare('DELETE FROM users WHERE id = ?');
         stmt.run(id);
-        
+
         res.json({ message: 'Usuario eliminado correctamente' });
     } catch (error) {
         res.status(400).json({ message: getUserErrorMessage(error) });

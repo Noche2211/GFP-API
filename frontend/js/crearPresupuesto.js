@@ -78,10 +78,20 @@ function initializePeriodoSelect() {
 // Gestiona la visibilidad y sugerencias de categorías personalizadas
 function initializeCategoriaSelect() {
     const categoriaSelect = document.getElementById('categoria');
-    const categoriaPersonalizadaContainer = document.getElementById('categoriaPersonalizadaContainer');
+    const categoriaPersonalizadaContainer = document.getElementById(
+        'categoriaPersonalizadaContainer'
+    );
     const categoriaPersonalizadaInput = document.getElementById('categoriaPersonalizadaInput');
-    const categoriaPersonalizadaSuggestions = document.getElementById('categoriaPersonalizadaSuggestions');
-    if (!categoriaSelect || !categoriaPersonalizadaContainer || !categoriaPersonalizadaInput || !categoriaPersonalizadaSuggestions) return;
+    const categoriaPersonalizadaSuggestions = document.getElementById(
+        'categoriaPersonalizadaSuggestions'
+    );
+    if (
+        !categoriaSelect ||
+        !categoriaPersonalizadaContainer ||
+        !categoriaPersonalizadaInput ||
+        !categoriaPersonalizadaSuggestions
+    )
+        return;
 
     categoriaSelect.addEventListener('change', function () {
         if (this.value === 'Personalizada') {
@@ -125,18 +135,29 @@ function initializeEditMode() {
     document.getElementById('periodo').value = existingBudget.periodo || '';
 
     if (existingBudget.periodo === 'Personalizado') {
-        const periodoPersonalizadoContainer = document.getElementById('periodoPersonalizadoContainer');
+        const periodoPersonalizadoContainer = document.getElementById(
+            'periodoPersonalizadoContainer'
+        );
         if (periodoPersonalizadoContainer) periodoPersonalizadoContainer.style.display = 'flex';
         document.getElementById('fechaInicio').value = existingBudget.fechaInicio || '';
         document.getElementById('fechaFin').value = existingBudget.fechaFin || '';
     }
 
-    document.getElementById('categoria').value = existingBudget.categoria === 'Servicios' || existingBudget.categoria === 'Alimentacion' || existingBudget.categoria === 'Transporte'
-        ? existingBudget.categoria
-        : 'Personalizada';
+    document.getElementById('categoria').value =
+        existingBudget.categoria === 'Servicios' ||
+        existingBudget.categoria === 'Alimentacion' ||
+        existingBudget.categoria === 'Transporte'
+            ? existingBudget.categoria
+            : 'Personalizada';
 
-    if (existingBudget.categoria !== 'Servicios' && existingBudget.categoria !== 'Alimentacion' && existingBudget.categoria !== 'Transporte') {
-        const categoriaPersonalizadaContainer = document.getElementById('categoriaPersonalizadaContainer');
+    if (
+        existingBudget.categoria !== 'Servicios' &&
+        existingBudget.categoria !== 'Alimentacion' &&
+        existingBudget.categoria !== 'Transporte'
+    ) {
+        const categoriaPersonalizadaContainer = document.getElementById(
+            'categoriaPersonalizadaContainer'
+        );
         const categoriaPersonalizadaInput = document.getElementById('categoriaPersonalizadaInput');
         if (categoriaPersonalizadaContainer && categoriaPersonalizadaInput) {
             categoriaPersonalizadaContainer.style.display = 'block';
@@ -175,7 +196,9 @@ function collectBudgetFormData() {
     const monto = parseAmount(document.getElementById('montoInput').value);
     const periodo = document.getElementById('periodo').value;
     const categoria = document.getElementById('categoria').value;
-    const categoriaPersonalizadaInput = document.getElementById('categoriaPersonalizadaInput').value.trim();
+    const categoriaPersonalizadaInput = document
+        .getElementById('categoriaPersonalizadaInput')
+        .value.trim();
     const descripcion = document.getElementById('descripcion').value.trim();
     if (categoria === 'Personalizada' && categoriaPersonalizadaInput) {
         registerCustomCategory(categoriaPersonalizadaInput);
@@ -192,12 +215,15 @@ function collectBudgetFormData() {
         periodo,
         fechaInicio: periodo === 'Personalizado' ? fechaInicio : '',
         fechaFin: periodo === 'Personalizado' ? fechaFin : '',
-        categoria: categoria === 'Personalizada' ? (categoriaPersonalizadaInput || 'Personalizada') : categoria,
+        categoria:
+            categoria === 'Personalizada'
+                ? categoriaPersonalizadaInput || 'Personalizada'
+                : categoria,
         descripcion,
         notifExceeded,
         notifRisk,
         updatedAt: new Date().toISOString(),
-        createdAt: getBudgetById(budgetId)?.createdAt || new Date().toISOString(),
+        createdAt: getBudgetById(budgetId)?.createdAt || new Date().toISOString()
     };
 }
 
@@ -221,7 +247,10 @@ function validateBudgetData(data) {
 
 function parseAmount(value) {
     if (!value) return 0;
-    const normalized = value.replace(/\./g, '').replace(',', '.').replace(/[^0-9.]/g, '');
+    const normalized = value
+        .replace(/\./g, '')
+        .replace(',', '.')
+        .replace(/[^0-9.]/g, '');
     return parseFloat(normalized) || 0;
 }
 
@@ -248,7 +277,7 @@ function renderCustomCategorySuggestions(query) {
     }
 
     suggestionsContainer.style.display = 'block';
-    matches.forEach((name) => {
+    matches.forEach(name => {
         const button = document.createElement('button');
         button.type = 'button';
         button.textContent = name;
@@ -268,7 +297,7 @@ function getMatchingCustomCategories(query) {
         return customCategories.slice(0, 5);
     }
 
-    return customCategories.filter((name) => name.toLowerCase().includes(normalized)).slice(0, 5);
+    return customCategories.filter(name => name.toLowerCase().includes(normalized)).slice(0, 5);
 }
 
 // Recupera categorías guardadas y añade las nuevas encontradas en presupuestos previos
@@ -276,12 +305,15 @@ function getCustomCategories() {
     const storedCategories = JSON.parse(localStorage.getItem('gfpCustomCategories') || '[]');
     const builtInCategories = ['Servicios', 'Alimentacion', 'Transporte', 'Personalizada'];
     const fromBudgets = getBudgets()
-        .map((budget) => budget.categoria)
+        .map(budget => budget.categoria)
         .filter(Boolean)
-        .filter((category) => !builtInCategories.includes(category));
+        .filter(category => !builtInCategories.includes(category));
 
     const categories = [...new Set([...storedCategories, ...fromBudgets])].filter(Boolean);
-    if (categories.length !== storedCategories.length || categories.some((category, index) => category !== storedCategories[index])) {
+    if (
+        categories.length !== storedCategories.length ||
+        categories.some((category, index) => category !== storedCategories[index])
+    ) {
         localStorage.setItem('gfpCustomCategories', JSON.stringify(categories));
     }
 
@@ -293,7 +325,7 @@ function registerCustomCategory(name) {
     if (!normalizedName) return;
 
     const categories = getCustomCategories();
-    if (!categories.some((category) => category.toLowerCase() === normalizedName.toLowerCase())) {
+    if (!categories.some(category => category.toLowerCase() === normalizedName.toLowerCase())) {
         categories.push(normalizedName);
         localStorage.setItem('gfpCustomCategories', JSON.stringify(categories));
     }

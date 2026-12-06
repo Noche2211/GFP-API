@@ -13,8 +13,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     // El formulario permanece deshabilitado mientras se cargan los movimientos remotos:
     // en modo edición los valores existentes se precargan justo después de este fetch,
     // y si el usuario ya hubiera escrito algo, esa carga lo sobrescribiría en silencio.
-    const formFields = Array.from(document.querySelectorAll('.form-input, .textarea-input, .btn-guardar'));
-    formFields.forEach(field => { field.disabled = true; });
+    const formFields = Array.from(
+        document.querySelectorAll('.form-input, .textarea-input, .btn-guardar')
+    );
+    formFields.forEach(field => {
+        field.disabled = true;
+    });
 
     await loadRemoteMovements();
     const params = new URLSearchParams(window.location.search);
@@ -101,7 +105,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             const categorySelect = document.getElementById('categoriaSelect');
             const customCategoryInput = document.getElementById('categoriaPersonalizadaInput');
             if (categorySelect && customCategoryInput) {
-                const hasCategoryOption = Array.from(categorySelect.options).some(option => option.value === movement.category);
+                const hasCategoryOption = Array.from(categorySelect.options).some(
+                    option => option.value === movement.category
+                );
                 if (hasCategoryOption) {
                     categorySelect.value = movement.category;
                     customCategoryInput.style.display = 'none';
@@ -118,7 +124,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    formFields.forEach(field => { field.disabled = false; });
+    formFields.forEach(field => {
+        field.disabled = false;
+    });
 });
 
 async function saveIncomeMovement() {
@@ -133,7 +141,10 @@ async function saveIncomeMovement() {
     const amountRaw = amountInput.value.replace(/\./g, '').replace(/,/g, '.');
     const amount = Number(amountRaw);
     const date = dateInput.value;
-    const category = categorySelect.value === 'personalizada' ? (customCategoryInput?.value || 'Personalizada') : categorySelect.value;
+    const category =
+        categorySelect.value === 'personalizada'
+            ? customCategoryInput?.value || 'Personalizada'
+            : categorySelect.value;
     const description = descriptionInput?.value || '';
 
     if (!amount || !date || !category) {
@@ -142,7 +153,9 @@ async function saveIncomeMovement() {
     }
 
     if (amount > MAX_MONTO) {
-        alert(`El monto no puede ser mayor a ${MAX_MONTO.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`);
+        alert(
+            `El monto no puede ser mayor a ${MAX_MONTO.toLocaleString('es-CO', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.`
+        );
         return;
     }
 
@@ -191,7 +204,13 @@ function validarFechaIngreso() {
     const hoy = new Date();
     hoy.setHours(0, 0, 0, 0);
 
-    const dateObj = fechaInput.valueAsDate ? new Date(fechaInput.valueAsDate.getFullYear(), fechaInput.valueAsDate.getMonth(), fechaInput.valueAsDate.getDate()) : parseDateInput(fechaInput.value);
+    const dateObj = fechaInput.valueAsDate
+        ? new Date(
+              fechaInput.valueAsDate.getFullYear(),
+              fechaInput.valueAsDate.getMonth(),
+              fechaInput.valueAsDate.getDate()
+          )
+        : parseDateInput(fechaInput.value);
     if (!dateObj) return;
 
     if (dateObj > hoy) {

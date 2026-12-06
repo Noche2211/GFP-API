@@ -30,11 +30,13 @@ function cargarGeneradorPdf() {
     if (window.jspdf?.jsPDF?.API?.autoTable) return Promise.resolve();
     if (!cargaPdf) {
         // AutoTable necesita que jsPDF ya exista, por eso se cargan en orden
-        cargaPdf = FUENTES_PDF.reduce((anterior, src) => anterior.then(() => cargarScript(src)), Promise.resolve())
-            .catch(error => {
-                cargaPdf = null;
-                throw error;
-            });
+        cargaPdf = FUENTES_PDF.reduce(
+            (anterior, src) => anterior.then(() => cargarScript(src)),
+            Promise.resolve()
+        ).catch(error => {
+            cargaPdf = null;
+            throw error;
+        });
     }
     return cargaPdf;
 }

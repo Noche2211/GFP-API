@@ -19,11 +19,18 @@ function firmar(cuerpo) {
 }
 
 function fechaCreacion(userId) {
-    return db.prepare('SELECT created_at FROM users WHERE id = ?').get(Number(userId))?.created_at || null;
+    return (
+        db.prepare('SELECT created_at FROM users WHERE id = ?').get(Number(userId))?.created_at ||
+        null
+    );
 }
 
 function crearToken(userId) {
-    const datos = { id: Number(userId), creado: fechaCreacion(userId), exp: Date.now() + DURACION_MS };
+    const datos = {
+        id: Number(userId),
+        creado: fechaCreacion(userId),
+        exp: Date.now() + DURACION_MS
+    };
     const cuerpo = Buffer.from(JSON.stringify(datos)).toString('base64url');
     return `${cuerpo}.${firmar(cuerpo)}`;
 }
@@ -33,7 +40,8 @@ function leerToken(token) {
     if (!cuerpo || !firma) return null;
     const esperada = Buffer.from(firmar(cuerpo));
     const recibida = Buffer.from(firma);
-    if (esperada.length !== recibida.length || !crypto.timingSafeEqual(esperada, recibida)) return null;
+    if (esperada.length !== recibida.length || !crypto.timingSafeEqual(esperada, recibida))
+        return null;
     try {
         const datos = JSON.parse(Buffer.from(cuerpo, 'base64url').toString('utf8'));
         if (!Number.isInteger(datos.id) || datos.exp < Date.now()) return null;
@@ -52,7 +60,9 @@ function requireAuth(req, res, next) {
     const datos = leerToken(header.startsWith('Bearer ') ? header.slice(7) : '');
     // La cuenta debe seguir existiendo y ser la misma para la que se emitió el token
     if (!datos || !datos.creado || fechaCreacion(datos.id) !== datos.creado) {
-        return res.status(401).json({ message: 'Tu sesión no es válida o expiró. Inicia sesión nuevamente.' });
+        return res
+            .status(401)
+            .json({ message: 'Tu sesión no es válida o expiró. Inicia sesión nuevamente.' });
     }
     req.userId = datos.id;
     next();
@@ -62,7 +72,9 @@ function requireAuth(req, res, next) {
  * Indica si el identificador recibido es de un usuario distinto al autenticado.
  */
 function esOtroUsuario(req, userId) {
-    return userId !== undefined && userId !== null && userId !== '' && Number(userId) !== req.userId;
+    return (
+        userId !== undefined && userId !== null && userId !== '' && Number(userId) !== req.userId
+    );
 }
 
 module.exports = { crearToken, requireAuth, esOtroUsuario };

@@ -28,7 +28,10 @@ function validarCorreo(correo) {
 function validarContrasena(contrasena) {
     if (!esTexto(contrasena) || !contrasena) return 'La contraseña es obligatoria.';
     // bcrypt solo usa los primeros 72 bytes de la contraseña
-    if (contrasena.length < LIMITES.contrasenaMin || Buffer.byteLength(contrasena) > LIMITES.contrasenaMax) {
+    if (
+        contrasena.length < LIMITES.contrasenaMin ||
+        Buffer.byteLength(contrasena) > LIMITES.contrasenaMax
+    ) {
         return `La contraseña debe tener entre ${LIMITES.contrasenaMin} y ${LIMITES.contrasenaMax} caracteres.`;
     }
     return null;

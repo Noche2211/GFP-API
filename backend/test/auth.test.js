@@ -12,7 +12,11 @@ require('../src/database/init');
 const { crearToken, requireAuth, esOtroUsuario } = require('../src/middleware/auth');
 
 function crearUsuario(email) {
-    return Number(db.prepare('INSERT INTO users (name, email, password) VALUES (?, ?, ?)').run('Prueba', email, 'x').lastInsertRowid);
+    return Number(
+        db
+            .prepare('INSERT INTO users (name, email, password) VALUES (?, ?, ?)')
+            .run('Prueba', email, 'x').lastInsertRowid
+    );
 }
 
 /** Ejecuta requireAuth con un token y devuelve el código de respuesta y el usuario. */
@@ -44,7 +48,9 @@ test('el token de una cuenta eliminada deja de servir aunque otra cuenta reciba 
     const id = crearUsuario('borrada@example.com');
     const token = crearToken(id);
     db.prepare('DELETE FROM users WHERE id = ?').run(id);
-    db.prepare("INSERT INTO users (id, name, email, password, created_at) VALUES (?, 'Otra', 'otra@example.com', 'x', '2030-01-01 00:00:00')").run(id);
+    db.prepare(
+        "INSERT INTO users (id, name, email, password, created_at) VALUES (?, 'Otra', 'otra@example.com', 'x', '2030-01-01 00:00:00')"
+    ).run(id);
     assert.equal(autenticar(token).estado, 401);
 });
 

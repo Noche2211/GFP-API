@@ -39,12 +39,15 @@ async function addBudget(budget) {
 
 async function updateBudget(updatedBudget) {
     if (typeof saveRemoteData === 'function') await saveRemoteData('budgets', updatedBudget);
-    const budgets = getBudgets().map(budget => budget.id === updatedBudget.id ? updatedBudget : budget);
+    const budgets = getBudgets().map(budget =>
+        budget.id === updatedBudget.id ? updatedBudget : budget
+    );
     saveBudgets(budgets);
 }
 
 async function deleteBudget(id) {
-    if (typeof deleteRemoteData === 'function' && currentUserId()) await deleteRemoteData('budgets', id);
+    if (typeof deleteRemoteData === 'function' && currentUserId())
+        await deleteRemoteData('budgets', id);
     const budgets = getBudgets().filter(budget => budget.id !== id);
     saveBudgets(budgets);
 }
@@ -105,4 +108,3 @@ function getBudgetPeriodRange(budget) {
 
     return null;
 }
-

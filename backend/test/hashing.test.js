@@ -21,7 +21,9 @@ test('las contraseñas guardadas antes del cambio siguen funcionando', async () 
 
 test('varios cifrados simultáneos terminan bien y en paralelo', async () => {
     const inicio = performance.now();
-    const cifrados = await Promise.all(Array.from({ length: 8 }, (_, i) => cifrarContrasena(`clave-${i}`)));
+    const cifrados = await Promise.all(
+        Array.from({ length: 8 }, (_, i) => cifrarContrasena(`clave-${i}`))
+    );
     const duracion = performance.now() - inicio;
     assert.equal(new Set(cifrados).size, 8);
     assert.equal(await compararContrasena('clave-3', cifrados[3]), true);

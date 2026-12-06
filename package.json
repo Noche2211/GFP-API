@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "start": "pnpm --dir backend start",
-    "lint": "eslint \"frontend/js/**/*.js\" \"backend/**/*.js\"",
+    "lint": "eslint \"frontend/js/**/*.js\" \"backend/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.cjs\" playwright.config.js",
     "format": "prettier --write \"frontend/js/**/*.js\" \"backend/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.cjs\" playwright.config.js",
     "format:check": "prettier --check \"frontend/js/**/*.js\" \"backend/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.cjs\" playwright.config.js",
     "test:unit": "node --test \"backend/test/*.test.js\"",

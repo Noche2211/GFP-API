@@ -151,7 +151,7 @@ function loadUserProfile() {
         if (nameEl) nameEl.textContent = 'Usuario';
         if (emailEl) emailEl.textContent = '';
         if (userNameElements.length) {
-            userNameElements.forEach(el => el.textContent = 'Usuario');
+            userNameElements.forEach(el => (el.textContent = 'Usuario'));
         }
         return;
     }
@@ -159,7 +159,7 @@ function loadUserProfile() {
     if (nameEl) nameEl.textContent = user.name || 'Usuario';
     if (emailEl) emailEl.textContent = user.email ? `Correo: ${user.email}` : '';
     if (userNameElements.length) {
-        userNameElements.forEach(el => el.textContent = user.name || 'Usuario');
+        userNameElements.forEach(el => (el.textContent = user.name || 'Usuario'));
     }
 }
 
@@ -232,7 +232,9 @@ async function deleteCurrentUser() {
         return;
     }
 
-    const confirmDelete = confirm('¿Estás seguro de eliminar tu cuenta? Esta acción no se puede deshacer.');
+    const confirmDelete = confirm(
+        '¿Estás seguro de eliminar tu cuenta? Esta acción no se puede deshacer.'
+    );
     if (!confirmDelete) return;
 
     try {

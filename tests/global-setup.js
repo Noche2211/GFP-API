@@ -1,6 +1,10 @@
 // Crea la cuenta de pruebas antes de ejecutar la suite, para que los scripts
 // no dependan de datos creados a mano. Si la cuenta ya existe, no hace nada.
-export const CUENTA_PRUEBAS = { name: 'Layla Yusti', email: 'laylayusti@nuevo.com', password: '12345678' };
+export const CUENTA_PRUEBAS = {
+    name: 'Layla Yusti',
+    email: 'laylayusti@nuevo.com',
+    password: '12345678'
+};
 
 export default async function globalSetup(config) {
     const baseURL = config.projects[0]?.use?.baseURL || 'http://localhost:3000';

@@ -15,12 +15,21 @@ test('un registro completo y correcto es válido', () => {
 test('el registro exige nombre, correo y contraseña', () => {
     assert.equal(validarRegistro({}), 'El nombre es obligatorio.');
     assert.equal(validarRegistro({ ...valido, email: '' }), 'El correo es obligatorio.');
-    assert.equal(validarRegistro({ ...valido, password: undefined }), 'La contraseña es obligatoria.');
+    assert.equal(
+        validarRegistro({ ...valido, password: undefined }),
+        'La contraseña es obligatoria.'
+    );
 });
 
 test('el correo debe tener un formato válido (defecto 17)', () => {
-    assert.equal(validarRegistro({ ...valido, email: 'no-es-correo' }), 'El correo no tiene un formato válido.');
-    assert.equal(validarRegistro({ ...valido, email: 'ana@dominio' }), 'El correo no tiene un formato válido.');
+    assert.equal(
+        validarRegistro({ ...valido, email: 'no-es-correo' }),
+        'El correo no tiene un formato válido.'
+    );
+    assert.equal(
+        validarRegistro({ ...valido, email: 'ana@dominio' }),
+        'El correo no tiene un formato válido.'
+    );
 });
 
 test('el nombre no puede superar 80 caracteres (defecto 17)', () => {

@@ -25,11 +25,17 @@ exports.list = (req, res) => {
     try {
         assertResource(req.params.resource);
         if (esOtroUsuario(req, req.params.userId)) return res.status(403).json(FORBIDDEN);
-        const rows = db.prepare('SELECT id, data FROM app_data WHERE resource = ? AND user_id = ? ORDER BY updated_at DESC').all(req.params.resource, req.userId);
+        const rows = db
+            .prepare(
+                'SELECT id, data FROM app_data WHERE resource = ? AND user_id = ? ORDER BY updated_at DESC'
+            )
+            .all(req.params.resource, req.userId);
         res.json(rows.map(row => ({ ...JSON.parse(row.data), id: row.id })));
     } catch (error) {
         console.error(error);
-        res.status(400).json({ message: 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.' });
+        res.status(400).json({
+            message: 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.'
+        });
     }
 };
 
@@ -42,31 +48,48 @@ exports.save = (req, res) => {
         if (!id) return res.status(400).json({ message: 'Falta el identificador.' });
         const userId = req.userId;
         const user = db.prepare('SELECT id FROM users WHERE id = ?').get(userId);
-        if (!user) return res.status(401).json({ message: 'Tu cuenta ya no existe en el servidor. Cierra sesión e inicia sesión nuevamente.' });
+        if (!user)
+            return res.status(401).json({
+                message:
+                    'Tu cuenta ya no existe en el servidor. Cierra sesión e inicia sesión nuevamente.'
+            });
         assertAmountsWithinLimit(data);
         const serialized = JSON.stringify(data);
-        const existing = db.prepare('SELECT id FROM app_data WHERE id = ? AND resource = ? AND user_id = ?').get(id, resource, userId);
+        const existing = db
+            .prepare('SELECT id FROM app_data WHERE id = ? AND resource = ? AND user_id = ?')
+            .get(id, resource, userId);
         if (existing) {
-            db.prepare('UPDATE app_data SET data = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ? AND resource = ? AND user_id = ?').run(serialized, id, resource, userId);
+            db.prepare(
+                'UPDATE app_data SET data = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ? AND resource = ? AND user_id = ?'
+            ).run(serialized, id, resource, userId);
         } else {
-            db.prepare('INSERT INTO app_data (id, resource, user_id, data) VALUES (?, ?, ?, ?)').run(id, resource, userId, serialized);
+            db.prepare(
+                'INSERT INTO app_data (id, resource, user_id, data) VALUES (?, ?, ?, ?)'
+            ).run(id, resource, userId, serialized);
         }
         res.status(existing ? 200 : 201).json({ id, ...data });
     } catch (error) {
         console.error(error);
-        res.status(400).json({ message: 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.' });
+        res.status(400).json({
+            message: 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.'
+        });
     }
 };
 
 exports.remove = (req, res) => {
     try {
         assertResource(req.params.resource);
-        if (esOtroUsuario(req, (req.body || {}).userId) || esOtroUsuario(req, req.query.userId)) return res.status(403).json(FORBIDDEN);
-        const result = db.prepare('DELETE FROM app_data WHERE id = ? AND resource = ? AND user_id = ?').run(req.params.id, req.params.resource, req.userId);
+        if (esOtroUsuario(req, (req.body || {}).userId) || esOtroUsuario(req, req.query.userId))
+            return res.status(403).json(FORBIDDEN);
+        const result = db
+            .prepare('DELETE FROM app_data WHERE id = ? AND resource = ? AND user_id = ?')
+            .run(req.params.id, req.params.resource, req.userId);
         if (!result.changes) return res.status(404).json({ message: 'Registro no encontrado.' });
         res.json({ message: 'Registro eliminado.' });
     } catch (error) {
         console.error(error);
-        res.status(400).json({ message: 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.' });
+        res.status(400).json({
+            message: 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.'
+        });
     }
 };

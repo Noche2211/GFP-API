@@ -34,7 +34,9 @@ function renderGoals() {
 
     goals.forEach(goal => {
         const card = document.createElement('article');
-        const progress = goal.montoObjetivo ? Math.min(100, Math.max(0, (goal.montoAhorrado / goal.montoObjetivo) * 100)) : 0;
+        const progress = goal.montoObjetivo
+            ? Math.min(100, Math.max(0, (goal.montoAhorrado / goal.montoObjetivo) * 100))
+            : 0;
         card.className = 'goal-card';
         card.innerHTML = `
             <div class="goal-card-header">

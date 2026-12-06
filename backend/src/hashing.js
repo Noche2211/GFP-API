@@ -47,7 +47,9 @@ function ejecutar(operacion, texto, valor) {
             for (let i = 0; i < TAMANO; i++) hilos.push(crearHilo());
         } catch {
             // Sin hilos disponibles: se usa la versión asíncrona de bcryptjs
-            return operacion === 'cifrar' ? bcrypt.hash(texto, valor) : bcrypt.compare(texto, valor);
+            return operacion === 'cifrar'
+                ? bcrypt.hash(texto, valor)
+                : bcrypt.compare(texto, valor);
         }
     }
     const hilo = hilos[turno++ % hilos.length];

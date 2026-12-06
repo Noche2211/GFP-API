@@ -32,6 +32,10 @@ export default defineConfig({
         command: 'node backend/server.js',
         url: 'http://localhost:3000',
         reuseExistingServer: !process.env.CI,
-        env: { DB_PATH: path.join(os.tmpdir(), 'gfp-pruebas.sqlite'), SESSION_SECRET: 'clave-de-pruebas', PORT: '3000' }
+        env: {
+            DB_PATH: path.join(os.tmpdir(), 'gfp-pruebas.sqlite'),
+            SESSION_SECRET: 'clave-de-pruebas',
+            PORT: '3000'
+        }
     }
 });

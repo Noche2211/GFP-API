@@ -13,6 +13,6 @@ test('Inicio de sesión correcto', async ({ page, request }) => {
     await page.getByRole('textbox', { name: 'Contraseña' }).click();
     await page.getByRole('textbox', { name: 'Contraseña' }).fill('12345678');
     await page.getByRole('button', { name: 'Ingresar' }).click();
-    
+
     await expect(page.getByRole('heading', { name: 'Perfil' })).toBeVisible();
 });

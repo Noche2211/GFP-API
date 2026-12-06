@@ -38,7 +38,8 @@ function getMovementById(id) {
 }
 
 async function updateMovement(id, movement) {
-    if (typeof saveRemoteData === 'function') await saveRemoteData('movements', { ...movement, id });
+    if (typeof saveRemoteData === 'function')
+        await saveRemoteData('movements', { ...movement, id });
     const movements = getMovements();
     const index = movements.findIndex(item => item.id === id);
     if (index === -1) return false;
@@ -48,7 +49,8 @@ async function updateMovement(id, movement) {
 }
 
 async function deleteMovement(id) {
-    if (typeof deleteRemoteData === 'function' && currentUserId()) await deleteRemoteData('movements', id);
+    if (typeof deleteRemoteData === 'function' && currentUserId())
+        await deleteRemoteData('movements', id);
     const movements = getMovements();
     const filtered = movements.filter(item => item.id !== id);
     if (filtered.length === movements.length) return false;

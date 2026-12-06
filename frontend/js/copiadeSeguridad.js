@@ -3,7 +3,12 @@
 document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('backupForm')?.addEventListener('submit', handleBackupSubmit);
     try {
-        await Promise.all([loadRemoteMovements(), loadRemoteBudgets(), loadRemoteGoals(), loadRemoteBackups()]);
+        await Promise.all([
+            loadRemoteMovements(),
+            loadRemoteBudgets(),
+            loadRemoteGoals(),
+            loadRemoteBackups()
+        ]);
         renderBackups();
     } catch (error) {
         showBackupError(error.message);
@@ -79,7 +84,9 @@ function renderBackups() {
         const item = document.createElement('article');
         item.className = 'backup-item';
         item.innerHTML = `<div class="backup-info"><strong>${escapeBackupText(backup.label)}</strong><span>${formatBackupDate(backup.createdAt)}</span><small>${escapeBackupText(backup.summary || 'Respaldo guardado')} · Copia completa</small></div><button class="download-btn" type="button" aria-label="Descargar ${escapeBackupText(backup.label)}">Descargar</button>`;
-        item.querySelector('.download-btn').addEventListener('click', () => downloadBackup(backup.id));
+        item.querySelector('.download-btn').addEventListener('click', () =>
+            downloadBackup(backup.id)
+        );
         list.appendChild(item);
     });
 }
@@ -111,7 +118,9 @@ async function downloadPdfBackup(backup) {
         // Si falla la descarga, la validación siguiente muestra el mensaje al usuario
     }
     if (!window.jspdf?.jsPDF || typeof window.jspdf.jsPDF.API.autoTable !== 'function') {
-        showBackupError('No se pudo cargar el generador PDF. Revisa tu conexión e inténtalo de nuevo.');
+        showBackupError(
+            'No se pudo cargar el generador PDF. Revisa tu conexión e inténtalo de nuevo.'
+        );
         return;
     }
 
@@ -135,7 +144,9 @@ async function downloadPdfBackup(backup) {
     let y = 108;
     Object.entries(report.sections).forEach(([name, rows]) => {
         const columns = rows.length ? Object.keys(rows[0]) : ['Información'];
-        const body = rows.length ? rows.map(row => columns.map(column => row[column] ?? '')) : [['Sin registros']];
+        const body = rows.length
+            ? rows.map(row => columns.map(column => row[column] ?? ''))
+            : [['Sin registros']];
         document.setTextColor(...purple);
         document.setFontSize(15);
         document.setFont(undefined, 'bold');

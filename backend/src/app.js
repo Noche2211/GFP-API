@@ -36,10 +36,14 @@ app.get('/', (req, res) => res.sendFile(path.join(frontendPath, 'index.html')));
 // eslint-disable-next-line no-unused-vars
 app.use((error, req, res, next) => {
     if (error.type === 'entity.parse.failed') {
-        return res.status(400).json({ message: 'Los datos enviados no tienen un formato JSON válido.' });
+        return res
+            .status(400)
+            .json({ message: 'Los datos enviados no tienen un formato JSON válido.' });
     }
     console.error(error);
-    res.status(error.status || 500).json({ message: 'Ocurrió un error en el servidor. Inténtalo de nuevo.' });
+    res.status(error.status || 500).json({
+        message: 'Ocurrió un error en el servidor. Inténtalo de nuevo.'
+    });
 });
 
 module.exports = app;

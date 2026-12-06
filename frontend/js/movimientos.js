@@ -78,7 +78,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const successNotif = document.getElementById('successNotification');
         if (successNotif) {
             const title = successNotif.querySelector('strong');
-            title.textContent = successType === 'incomeUpdated' ? 'Ingreso actualizado' : 'Ingreso agregado';
+            title.textContent =
+                successType === 'incomeUpdated' ? 'Ingreso actualizado' : 'Ingreso agregado';
 
             successNotif.classList.add('show');
             setTimeout(() => {
@@ -91,7 +92,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         const successNotif = document.getElementById('successNotification');
         if (successNotif) {
             const title = successNotif.querySelector('strong');
-            title.textContent = successType === 'expenseUpdated' ? 'Gasto actualizado' : 'Gasto agregado';
+            title.textContent =
+                successType === 'expenseUpdated' ? 'Gasto actualizado' : 'Gasto agregado';
 
             successNotif.classList.add('show');
             setTimeout(() => {
@@ -128,7 +130,6 @@ function updateHistoryVisibility() {
         movementsHistory.style.display = 'block';
     }
 }
-
 
 function renderMovements() {
     const movements = getMovements();
