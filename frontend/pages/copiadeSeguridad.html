@@ -16,9 +16,11 @@
         - Incluye botones que llaman a `../js/copiadeSeguridad.js` para mostrar notificaciones.
         - Estilos en `../css/copiadeSeguridad.css`.
     -->
+    <!-- La página no acepta clics hasta que sus scripts están listos (main.js quita la clase) -->
+    <style>body.cargando { pointer-events: none; }</style>
 </head>
 
-<body>
+<body class="cargando">
 
     <!-- Botón para abrir el menú -->
     <button class="menu-toggle" id="menuBtn">

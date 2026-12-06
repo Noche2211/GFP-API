@@ -5,7 +5,7 @@
  - Actualmente `exportData` simula la exportación con un `alert`; reemplazar por lógica real si hay backend.
  - Cierra el modal al hacer click fuera del mismo.
 */
-/* global closeExportModal, formatMoney, getBudgetSpent, getBudgets, getGoals, getMovements, loadRemoteBudgets, loadRemoteGoals, loadRemoteMovements */
+/* global cargarGeneradorPdf, closeExportModal, formatMoney, getBudgetSpent, getBudgets, getGoals, getMovements, loadRemoteBudgets, loadRemoteGoals, loadRemoteMovements */
 
 let reportDirectoryHandle = null;
 
@@ -130,6 +130,11 @@ function formatColumnName(value) {
 }
 
 async function downloadReportPdf(sections, fileName) {
+    try {
+        await cargarGeneradorPdf();
+    } catch {
+        // Si falla la descarga, la validación siguiente muestra el mensaje al usuario
+    }
     if (!window.jspdf?.jsPDF || typeof window.jspdf.jsPDF.API.autoTable !== 'function') {
         alert('No se pudo cargar el generador PDF. Revisa tu conexión e inténtalo de nuevo.');
         return;

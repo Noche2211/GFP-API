@@ -16,9 +16,11 @@
         - Muestra listado de presupuestos y tiene un botón `+` para crear nuevos.
         - Incluye `../css/presupuestos.css`, `../js/main.js` y `../js/presupuestos.js`.
     -->
+    <!-- La página no acepta clics hasta que sus scripts están listos (main.js quita la clase) -->
+    <style>body.cargando { pointer-events: none; }</style>
 </head>
 
-<body>
+<body class="cargando">
 
     <!-- Botón para abrir el menú -->
     <button class="menu-toggle" id="menuBtn">

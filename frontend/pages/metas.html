@@ -16,9 +16,11 @@
         - Contiene tarjetas de metas, progreso y notificaciones de éxito (`?success=goal`).
         - Incluye `../css/metas.css`, `../js/main.js` y `../js/metas.js`.
     -->
+    <!-- La página no acepta clics hasta que sus scripts están listos (main.js quita la clase) -->
+    <style>body.cargando { pointer-events: none; }</style>
 </head>
 
-<body>
+<body class="cargando">
 
     <!-- Botón para abrir el menú -->
     <button class="menu-toggle" id="menuBtn">

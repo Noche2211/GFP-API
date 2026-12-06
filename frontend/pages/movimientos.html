@@ -17,9 +17,11 @@
         - Incluye `../css/movimientos.css`, `../js/main.js` y `../js/movimientos.js`.
         - `movimientos.js` maneja el botón `+` y muestra la selección entre ingreso/gasto.
     -->
+    <!-- La página no acepta clics hasta que sus scripts están listos (main.js quita la clase) -->
+    <style>body.cargando { pointer-events: none; }</style>
 </head>
 
-<body>
+<body class="cargando">
 
     <!-- Botón para abrir el menú -->
     <button class="menu-toggle" id="menuBtn">

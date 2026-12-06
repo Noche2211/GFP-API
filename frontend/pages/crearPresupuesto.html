@@ -16,9 +16,11 @@
         - Incluye lógica de campos personalizados y validación en `../js/crearPresupuesto.js`.
         - Estilos en `../css/crearPresupuesto.css`.
     -->
+    <!-- La página no acepta clics hasta que sus scripts están listos (main.js quita la clase) -->
+    <style>body.cargando { pointer-events: none; }</style>
 </head>
 
-<body>
+<body class="cargando">
 
     <!-- Botón para abrir el menú -->
     <button class="menu-toggle" id="menuBtn">

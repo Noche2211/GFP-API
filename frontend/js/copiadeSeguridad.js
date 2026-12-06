@@ -1,5 +1,5 @@
 /* exported openBackupDialog */
-/* global getBackups, getBudgets, getCurrentUser, getGoals, getMovements, loadRemoteBackups, loadRemoteBudgets, loadRemoteGoals, loadRemoteMovements, saveBackup */
+/* global cargarGeneradorPdf, getBackups, getBudgets, getCurrentUser, getGoals, getMovements, loadRemoteBackups, loadRemoteBudgets, loadRemoteGoals, loadRemoteMovements, saveBackup */
 document.addEventListener('DOMContentLoaded', async () => {
     document.getElementById('backupForm')?.addEventListener('submit', handleBackupSubmit);
     try {
@@ -104,7 +104,12 @@ function downloadBackup(id) {
     showToast('Descarga iniciada', `${backup.label} se está descargando.`);
 }
 
-function downloadPdfBackup(backup) {
+async function downloadPdfBackup(backup) {
+    try {
+        await cargarGeneradorPdf();
+    } catch {
+        // Si falla la descarga, la validación siguiente muestra el mensaje al usuario
+    }
     if (!window.jspdf?.jsPDF || typeof window.jspdf.jsPDF.API.autoTable !== 'function') {
         showBackupError('No se pudo cargar el generador PDF. Revisa tu conexión e inténtalo de nuevo.');
         return;

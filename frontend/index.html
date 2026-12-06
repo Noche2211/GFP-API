@@ -10,9 +10,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bienvenida - Gestor de Finanzas</title>
     <link rel="stylesheet" href="css/loginStyle.css">
+    <!-- La página no acepta clics hasta que sus scripts están listos (main.js quita la clase) -->
+    <style>body.cargando { pointer-events: none; }</style>
 </head>
 
-<body>
+<body class="cargando">
 
     <div class="container">
         <div class="login-card">
