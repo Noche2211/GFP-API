@@ -8,7 +8,7 @@ en [PROCESO-DESARROLLO.md](PROCESO-DESARROLLO.md).
 | Tarjeta | Tipo | Origen |
 | --- | --- | --- |
 | Base de datos persistente para Render (defecto 7) | Defecto, severidad alta, diferido | INC-07 |
-| El formulario de edición tarda más de 5 s en cargar con mucha carga | Mejora de rendimiento | Evaluación del 06/12/2026 |
+| El formulario de edición y la lista de movimientos tardan más de 5 s en cargar con mucha carga | Mejora de rendimiento | Evaluación del 06/12/2026 |
 | Inicio de sesión con 50 usuarios simultáneos: p95 de 4 s (meta 3 s) | Mejora de rendimiento | Prueba de carga del 06/12/2026 |
 | Socializar las lecciones aprendidas con los compañeros de la ficha | Tarea | Plan de socialización AA2-EV02 |
 
