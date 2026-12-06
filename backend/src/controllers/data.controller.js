@@ -27,7 +27,10 @@ exports.list = (req, res) => {
         if (esOtroUsuario(req, req.params.userId)) return res.status(403).json(FORBIDDEN);
         const rows = db.prepare('SELECT id, data FROM app_data WHERE resource = ? AND user_id = ? ORDER BY updated_at DESC').all(req.params.resource, req.userId);
         res.json(rows.map(row => ({ ...JSON.parse(row.data), id: row.id })));
-    } catch (error) { res.status(400).json({ message: error.message }); }
+    } catch (error) {
+        console.error(error);
+        res.status(400).json({ message: 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.' });
+    }
 };
 
 exports.save = (req, res) => {
@@ -49,7 +52,10 @@ exports.save = (req, res) => {
             db.prepare('INSERT INTO app_data (id, resource, user_id, data) VALUES (?, ?, ?, ?)').run(id, resource, userId, serialized);
         }
         res.status(existing ? 200 : 201).json({ id, ...data });
-    } catch (error) { res.status(400).json({ message: error.message }); }
+    } catch (error) {
+        console.error(error);
+        res.status(400).json({ message: 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.' });
+    }
 };
 
 exports.remove = (req, res) => {
@@ -59,5 +65,8 @@ exports.remove = (req, res) => {
         const result = db.prepare('DELETE FROM app_data WHERE id = ? AND resource = ? AND user_id = ?').run(req.params.id, req.params.resource, req.userId);
         if (!result.changes) return res.status(404).json({ message: 'Registro no encontrado.' });
         res.json({ message: 'Registro eliminado.' });
-    } catch (error) { res.status(400).json({ message: error.message }); }
+    } catch (error) {
+        console.error(error);
+        res.status(400).json({ message: 'No se pudo completar la operación con tus datos. Inténtalo de nuevo.' });
+    }
 };
