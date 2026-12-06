@@ -54,6 +54,27 @@
             "env": {
                 "browser": true
             }
+        },
+        {
+            "files": [
+                "tests/**/*.js",
+                "playwright.config.js"
+            ],
+            "parserOptions": {
+                "sourceType": "module"
+            },
+            "env": {
+                "node": true,
+                "browser": true
+            }
+        },
+        {
+            "files": [
+                "scripts/**/*.cjs"
+            ],
+            "env": {
+                "node": true
+            }
         }
     ]
 }

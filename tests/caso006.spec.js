@@ -1,0 +1,32 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('http://localhost:3000/');
+  await page.getByRole('button', { name: 'Iniciar' }).click();
+  await page.getByRole('textbox', { name: 'Correo' }).click();
+  await page.getByRole('textbox', { name: 'Correo' }).fill('laylayusti@nuevo.com');
+  await page.getByRole('textbox', { name: 'Contraseña' }).click();
+  await page.getByRole('textbox', { name: 'Contraseña' }).fill('12345678');
+  await page.getByRole('button', { name: 'Ingresar' }).click();
+  await page.getByRole('button', { name: 'menu' }).click();
+  await page.locator('#sideMenu').getByText('Presupuestos').click();
+  await page.getByRole('img', { name: 'Nuevo' }).click();
+  await page.getByRole('textbox', { name: 'Nombre' }).click();
+  await page.getByRole('textbox', { name: 'Nombre' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Nombre' }).fill('C');
+  await page.getByRole('textbox', { name: 'Nombre' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Nombre' }).fill('Carro');
+  await page.getByRole('textbox', { name: '0,00' }).click();
+  await page.getByRole('textbox', { name: '0,00' }).fill('15.000.0000');
+  await page.getByLabel('Periodo').selectOption('Mensual');
+  await page.getByLabel('Categoria').selectOption('Transporte');
+  await page.getByRole('textbox', { name: 'Descripcion' }).click();
+  await page.getByRole('textbox', { name: 'Descripcion' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Descripcion' }).fill('P');
+  await page.getByRole('textbox', { name: 'Descripcion' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Descripcion' }).fill('Presupuesto prueba');
+  await page.getByRole('button', { name: 'Guardar' }).click();
+  await expect(page.getByText('El presupuesto se ha')).toBeVisible();
+  await page.locator('#successNotification').click();
+  await expect(page.getByText('Presupuestos Presupuesto')).toBeVisible();
+});

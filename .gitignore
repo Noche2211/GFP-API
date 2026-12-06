@@ -12,9 +12,7 @@ node_modules/
 *.sqlite-shm
 *.sqlite-wal
 
-# Local and generated test files
-tests/
-playwright.config.js
+# Pruebas antiguas que ya no se usan (las pruebas de tests/ y backend/test/ sí se versionan)
 movement.integration.test.js
 movement.integration.test.cjs
 
