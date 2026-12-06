@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "start": "pnpm --dir backend start",
+    "preparar": "git config core.hooksPath .githooks",
     "lint": "eslint \"frontend/js/**/*.js\" \"backend/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.cjs\" playwright.config.js",
     "format": "prettier --write \"frontend/js/**/*.js\" \"backend/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.cjs\" playwright.config.js",
     "format:check": "prettier --check \"frontend/js/**/*.js\" \"backend/**/*.js\" \"tests/**/*.js\" \"scripts/**/*.cjs\" playwright.config.js",

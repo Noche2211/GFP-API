@@ -1,0 +1,44 @@
+# Integración continua de GFP: en cada envío a main y en cada solicitud de cambios se
+# revisa el estándar de codificación, se ejecutan las pruebas unitarias y la suite de Playwright.
+name: Calidad
+
+on:
+    push:
+        branches: [main]
+    pull_request:
+
+jobs:
+    verificar:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - uses: actions/checkout@v4
+
+            - uses: pnpm/action-setup@v4
+              with:
+                  version: 12
+
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 24
+                  cache: pnpm
+
+            - name: Instalar dependencias
+              run: pnpm install --frozen-lockfile
+
+            - name: ESLint, Prettier y pruebas unitarias
+              run: npm run verificar
+
+            - name: Instalar navegadores de Playwright
+              run: pnpm exec playwright install --with-deps chromium firefox
+
+            - name: Pruebas de extremo a extremo
+              run: pnpm exec playwright test
+
+            - name: Guardar el reporte de Playwright si algo falla
+              if: failure()
+              uses: actions/upload-artifact@v4
+              with:
+                  name: reporte-playwright
+                  path: playwright-report
+                  retention-days: 7

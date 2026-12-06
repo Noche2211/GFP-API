@@ -1,0 +1,12 @@
+#!/bin/sh
+# Antes de cada commit: ESLint, Prettier y pruebas unitarias (npm run verificar).
+# Se activa una vez por computador con: npm run preparar
+echo "Verificando el código antes del commit (npm run verificar)..."
+npm run -s verificar
+estado=$?
+if [ $estado -ne 0 ]; then
+    echo ""
+    echo "El commit se detuvo: corrige los errores de arriba."
+    echo "Para aplicar el formato de Prettier: npm run format"
+    exit $estado
+fi
