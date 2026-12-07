@@ -8,10 +8,14 @@ en [PROCESO-DESARROLLO.md](PROCESO-DESARROLLO.md).
 | Tarjeta | Tipo | Origen |
 | --- | --- | --- |
 | Base de datos persistente para Render (defecto 7) | Defecto, severidad alta, diferido | INC-07 |
-| El formulario de edición y la lista de movimientos tardan más de 5 s en cargar con mucha carga | Mejora de rendimiento | Evaluación del 06/12/2026 |
-| Inicio de sesión con 50 usuarios simultáneos: p95 de 4 s (meta 3 s) | Mejora de rendimiento | Prueba de carga del 06/12/2026 |
-| Accesibilidad: etiquetas de formulario sin asociar, listas sin nombre y contraste en 8 páginas (defecto 20) | Defecto, severidad media | Verificación de calidad del 07/12/2026 |
-| Actualizar Playwright: la 1.48.2 cierra Edge 158 durante la suite y tiene un aviso de seguridad (solo desarrollo) | Mejora de herramientas | Verificación de calidad del 07/12/2026 |
+| AM-2: inicio de sesión con 100 usuarios (p95 de 3,0 a 4,7 s, meta 3 s) y lista de movimientos de más de 5 s con 12 navegadores | Mejora de rendimiento | Verificación de calidad del 07/12/2026 |
+| AC-2: accesibilidad, etiquetas de formulario sin asociar, listas sin nombre y contraste en 8 páginas (defecto 20) | Defecto, severidad media | Verificación de calidad del 07/12/2026 |
+| AP-3: prueba de accesibilidad con axe-core en la suite (junto con AC-2) | Acción preventiva | Verificación de calidad del 07/12/2026 |
+| AP-4: verificación sobre una instalación limpia en la definición de terminado | Acción preventiva | Verificación de calidad del 07/12/2026 |
+| AM-1: actualizar Playwright; la 1.48.2 cierra Edge 158 durante la suite y tiene un aviso de seguridad (solo desarrollo) | Mejora de herramientas | Verificación de calidad del 07/12/2026 |
+| AM-3: pruebas de la actualización de la cuenta (users.controller.js con 62 % de cobertura) | Mejora de pruebas | Verificación de calidad del 07/12/2026 |
+| AM-4: dividir las funciones con complejidad mayor a 10 al modificarlas | Mejora de mantenibilidad | Verificación de calidad del 07/12/2026 |
+| AM-5: medir la carga desde otro equipo o en producción | Mejora de la medición | Verificación de calidad del 07/12/2026 |
 | Socializar las lecciones aprendidas con los compañeros de la ficha | Tarea | Plan de socialización AA2-EV02 |
 
 ## 2. Lista para empezar (límite 3)
@@ -19,6 +23,7 @@ en [PROCESO-DESARROLLO.md](PROCESO-DESARROLLO.md).
 | Tarjeta | Tipo | Criterio de aceptación |
 | --- | --- | --- |
 | Activar SESSION_SECRET en Render, si aún no está | Tarea | Las sesiones siguen siendo válidas después de reiniciar el servidor |
+| AP-2: una sola instalación de dependencias (quitar backend/node_modules local y confirmar el comando de instalación de Render) | Acción preventiva | Las mismas versiones en desarrollo, GitHub Actions y Render |
 
 ## 3. En desarrollo (límite 1)
 
