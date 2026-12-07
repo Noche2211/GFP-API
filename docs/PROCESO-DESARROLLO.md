@@ -59,6 +59,7 @@ esté en "Lista para empezar", pero sigue las mismas políticas (prueba primero,
 | `npm run preparar` | Activa el gancho `pre-commit` de la carpeta `.githooks` (una vez por computador). |
 | `npm run verificar` | ESLint, Prettier y pruebas unitarias. |
 | `npm run test:e2e` | Suite de Playwright en Chromium y Firefox con una base de datos de pruebas. |
+| `npm run auditar` | Falla si una dependencia de producción tiene una vulnerabilidad alta o crítica (también corre en GitHub Actions). |
 | `npm run carga` | Prueba de carga contra un servidor en ejecución (10, 50 y 100 usuarios). |
 | `npm run format` | Aplica el formato de Prettier. |
 

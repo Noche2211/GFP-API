@@ -1,5 +1,6 @@
 # Integración continua de GFP: en cada envío a main y en cada solicitud de cambios se
-# revisa el estándar de codificación, se ejecutan las pruebas unitarias y la suite de Playwright.
+# se auditan las dependencias, se revisa el estándar de codificación y se ejecutan las pruebas
+# unitarias y la suite de Playwright.
 name: Calidad
 
 on:
@@ -25,6 +26,10 @@ jobs:
 
             - name: Instalar dependencias
               run: pnpm install --frozen-lockfile
+
+            # Defecto 19: una dependencia de Express con una vulnerabilidad alta pasó sin detectarse
+            - name: Vulnerabilidades altas o críticas en las dependencias de producción
+              run: npm run auditar
 
             - name: ESLint, Prettier y pruebas unitarias
               run: npm run verificar

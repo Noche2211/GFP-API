@@ -11,14 +11,15 @@
     "test:unit": "node --test \"backend/test/*.test.js\"",
     "test:e2e": "playwright test",
     "carga": "node scripts/carga.cjs",
+    "auditar": "pnpm audit --prod --audit-level high",
     "verificar": "npm run lint && npm run format:check && npm run test:unit",
     "check": "npm run verificar"
   },
   "devDependencies": {
     "@playwright/test": "1.48.2",
-    "eslint": "^8.57.0",
-    "eslint-config-prettier": "^9.0.0",
-    "prettier": "^3.0.0"
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.2",
+    "prettier": "^3.9.10"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
